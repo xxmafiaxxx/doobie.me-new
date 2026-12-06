@@ -1,18 +1,12 @@
-/**
- * Very lightweight "magic link" auth for the Founding Shares dashboard.
- *
- * In production you'd use a proper auth provider (Supabase Auth, NextAuth,
- * Clerk, etc.). This is intentionally minimal so the crowdfunding feature
- * works without external dependencies.
- */
+import { signSession, verifySession } from "./session";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 const COOKIE = "doobie_backer";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
-export function setBackerCookie(email: string) {
-  cookies().set(COOKIE, email.toLowerCase(), {
+export async function setBackerCookie(email: string) {
+  (await cookies()).set(COOKIE, signSession(email, MAX_AGE), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -21,17 +15,17 @@ export function setBackerCookie(email: string) {
   });
 }
 
-export function getBackerEmail(): string | null {
-  return cookies().get(COOKIE)?.value ?? null;
+export async function getBackerEmail(): Promise<string | null> {
+  return verifySession((await cookies()).get(COOKIE)?.value);
 }
 
-export function clearBackerCookie() {
-  cookies().delete(COOKIE);
+export async function clearBackerCookie() {
+  (await cookies()).delete(COOKIE);
 }
 
 /** Helper for API routes that need the current backer. */
-export function requireBacker() {
-  const email = getBackerEmail();
+export async function requireBacker() {
+  const email = await getBackerEmail();
   if (!email) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

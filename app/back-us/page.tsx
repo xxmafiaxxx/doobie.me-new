@@ -136,14 +136,14 @@ export default function BackUsPage() {
             <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
               Help launch{" "}
               <span className="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">
-                Brooklyn's own
+                Brooklyn&apos;s own
               </span>{" "}
               drone delivery company
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
               Doobie is a homegrown Brooklyn startup building fast, autonomous,
-              zero-emission drone delivery for New York City. We're not backed by
-              a megacorporation — we're backed by people who believe a cleaner,
+              zero-emission drone delivery for New York City. We&apos;re not backed by
+              a megacorporation — we&apos;re backed by people who believe a cleaner,
               faster, locally-owned delivery network is worth building. Back us
               and become a Founding Backer.
             </p>
@@ -211,7 +211,7 @@ export default function BackUsPage() {
             Four reasons your backing matters
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            This isn't just about drones. It's about who owns the future of
+            This isn&apos;t just about drones. It&apos;s about who owns the future of
             delivery in our city.
           </p>
         </div>
@@ -311,7 +311,7 @@ export default function BackUsPage() {
         </p>
 
         <div className="mt-6 text-center">
-          <Link href="/dashboard" className="text-sm font-medium text-brand-700 hover:underline">
+          <Link href="/backer-dashboard" className="text-sm font-medium text-brand-700 hover:underline">
             Already a backer? Log in to your Founding Shares dashboard →
           </Link>
         </div>

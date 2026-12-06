@@ -49,9 +49,9 @@ export default function WaitlistForm({ compact = false }: { compact?: boolean })
     return (
       <div className="rounded-2xl border border-accent-200 bg-accent-50 p-8 text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-accent-600" aria-hidden="true" />
-        <h3 className="mt-4 text-xl font-semibold text-ink">You're on the list!</h3>
+        <h3 className="mt-4 text-xl font-semibold text-ink">You&apos;re on the list!</h3>
         <p className="mt-2 text-sm text-slate-600">
-          Thanks for joining the Doobie early-access waitlist. We'll be in touch
+          Thanks for joining the Doobie early-access waitlist. We&apos;ll be in touch
           with launch perks as coverage rolls out to your area.
         </p>
       </div>
@@ -113,7 +113,7 @@ export default function WaitlistForm({ compact = false }: { compact?: boolean })
       {!compact && (
         <div>
           <label htmlFor="wl-interest" className="mb-1.5 block text-sm font-medium text-slate-700">
-            I'm interested in
+            I&apos;m interested in
           </label>
           <select id="wl-interest" value={values.interest} onChange={update("interest")} className="field">
             <option>Personal delivery</option>
@@ -149,7 +149,7 @@ export default function WaitlistForm({ compact = false }: { compact?: boolean })
         )}
       </button>
       <p className="text-center text-xs text-slate-500">
-        We'll only use your email to share launch updates. No spam, ever.
+        We&apos;ll only use your email to share launch updates. No spam, ever.
       </p>
     </form>
   );

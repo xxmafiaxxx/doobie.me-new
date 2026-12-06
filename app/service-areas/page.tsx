@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import ServiceAreaMap from "@/components/map/ClientServiceAreaMap";
 import { MapPin, Check, Clock } from "lucide-react";
 import { PageHeader, CtaBand } from "@/components/layout";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
 // Leaflet requires the browser; load the map client-side only.
-const ServiceAreaMap = dynamic(() => import("@/components/map/ServiceAreaMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="grid h-[420px] w-full place-items-center rounded-2xl bg-slate-100 text-sm text-slate-500">
-      Loading map…
-    </div>
-  ),
-});
-
 export const metadata: Metadata = {
   title: "Drone Delivery Service Areas in NYC — Manhattan, Brooklyn & Queens",
   description:

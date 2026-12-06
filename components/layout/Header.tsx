@@ -9,13 +9,12 @@ import clsx from "clsx";
 
 export default function Header() {
   const pathname = usePathname();
+  return <HeaderForPath key={pathname} pathname={pathname} />;
+}
+
+function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  // Close the mobile menu on route change.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   // Lock body scroll when the mobile drawer is open.
   useEffect(() => {

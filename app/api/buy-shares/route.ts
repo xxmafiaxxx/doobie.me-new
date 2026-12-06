@@ -11,12 +11,7 @@ export const dynamic = "force-dynamic";
  * symbolic Founding Shares. $1 = 1 share.
  */
 export async function POST(request: Request) {
-  const origin =
-    request.headers.get("origin") ||
-    request.headers.get("referer")?.replace(/\/$/, "") ||
-    "https://doobie.me";
-
-  const email = getBackerEmail();
+  const email = await getBackerEmail();
   if (!email) {
     return NextResponse.json({ error: "Log in first." }, { status: 401 });
   }
@@ -26,7 +21,7 @@ export async function POST(request: Request) {
   const amount = Math.max(1, Math.min(10000, parseInt(amountStr, 10) || 100));
 
   try {
-    const { successUrl, cancelUrl } = checkoutUrls(origin, "additional_shares");
+    const { successUrl, cancelUrl } = checkoutUrls("additional_shares");
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       payment_method_types: ["card"],

@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getTier, formatUSD } from "@/lib/crowdfund";
 
-export const runtime = "edge";
-
 interface CertificateParams {
   name: string;
   tierId: string;

@@ -62,8 +62,8 @@ export default function GetStartedPage() {
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
               Join the waitlist to lock in launch perks, discounted delivery
-              rates, and priority coverage in your NYC neighborhood. It's free —
-              and you'll be among the first to fly.
+              rates, and priority coverage in your NYC neighborhood. It&apos;s free —
+              and you&apos;ll be among the first to fly.
             </p>
             <ul className="mt-8 space-y-3">
               {perks.map((p) => (

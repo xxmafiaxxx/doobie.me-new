@@ -141,3 +141,9 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
+
+.npm-cache/
+.backers/
+.fleet/
+gateway/__pycache__/
+gateway/.venv/

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import ServiceAreaMap from "@/components/map/ClientServiceAreaMap";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import ContactForm from "@/components/forms/ContactForm";
@@ -8,15 +8,6 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 // ContactPoint map is static; keep client-only to satisfy Leaflet.
-const ServiceAreaMap = dynamic(() => import("@/components/map/ServiceAreaMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="grid h-[320px] w-full place-items-center rounded-2xl bg-slate-100 text-sm text-slate-500">
-      Loading map…
-    </div>
-  ),
-});
-
 export const metadata: Metadata = {
   title: "Contact Doobie Drone Deliveries",
   description:

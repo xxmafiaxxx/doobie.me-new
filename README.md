@@ -8,7 +8,7 @@ with SEO as a first-class concern.
 
 ## Stack
 
-- **Next.js 14** App Router — file-based routing, Metadata API, Route Handlers
+- **Next.js 16** App Router — file-based routing, Metadata API, Route Handlers
 - **TypeScript** — strict mode
 - **Tailwind CSS** — custom brand palette + design tokens
 - **react-leaflet** — interactive service-area map
@@ -65,3 +65,50 @@ lib/                 # site config, schema builders, posts, faqs, leads
 public/              # logo, favicon
 _archive/            # legacy Pages-Router site (gitignored, kept for reference)
 ```
+
+## Security and deployment
+
+The former email-only backer login is disabled with HTTP 503 because it allowed
+account impersonation. Existing unsigned cookies are rejected. Before restoring
+sign-in, integrate a verified identity provider or emailed single-use tokens.
+Set `AUTH_SECRET` to at least 32 random characters for signed sessions; this does
+not by itself enable login. Backer sessions must not authorize drone operations.
+
+Set `APP_URL` to your trusted application origin (localhost for local checkout).
+Stripe redirect destinations use this configuration, never incoming headers.
+Subscribe to `checkout.session.completed` and
+`checkout.session.async_payment_succeeded`. Only paid campaign checkouts credit
+shares, and each checkout session is credited once.
+
+Backer records and payment receipts are stored together in `.backers/store.json`.
+Legacy `.backers/backers.json` is imported automatically when no new store exists.
+This requires a persistent writable disk shared by all app workers. Exclusive
+filesystem locking rejects concurrent writes for Stripe to retry. After a process
+crash, inspect and remove a stale `.backers/store.lock` only while workers are
+stopped. For serverless or multiple hosts, replace file storage with a database
+transaction and a unique checkout-session constraint before accepting payments.
+Back up `.backers` and `.leads`; both contain private customer data.
+
+Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before
+release. The test command requires Node 22.18+ with TypeScript stripping and
+`--test-isolation=none` support (Node 24+ recommended).
+
+The active dependency tree does not contain `node-forge`. The ignored local
+`_archive` contains a historical lockfile with node-forge 1.3.1; do not deploy or
+restore that archived application without updating its dependencies. The fix for
+CVE-2026-85393 is node-forge 1.4.1 or later.
+
+## Drone fleet dashboard
+
+`/dashboard` is the authenticated flight console for Betaflight, ArduPilot Copter,
+and PX4 multirotors over onboard internet. It includes administrator/pilot
+accounts, per-user aircraft ownership, invitation links, gateway credentials,
+live telemetry, positions, and command acknowledgements. The original symbolic
+backer dashboard is now `/backer-dashboard`.
+
+Use Node.js 24+ with a persistent local disk. Configure `APP_URL` and a random
+`FLEET_SETUP_TOKEN`, then visit `/login` to create the first administrator.
+Register an aircraft and install the Python onboard agent with its one-time key.
+Betaflight is telemetry only; ArduPilot/PX4 mode commands require explicit server
+and agent configuration. See [gateway setup and protocol documentation](gateway/README.md)
+for installation, command semantics, deployment limits, and hardware verification.

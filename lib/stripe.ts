@@ -17,15 +17,16 @@ export function stripe(): Stripe {
     );
   }
   _client = new Stripe(key, {
-    apiVersion: "2026-05-27.dahlia",
+    apiVersion: "2026-08-26.dahlia",
     appInfo: { name: site.name, version: "1.0.0" },
   });
   return _client;
 }
 
 /** Construct the absolute success/cancel URLs for Stripe Checkout. */
-export function checkoutUrls(origin: string, tierId: string) {
-  const base = origin.replace(/\/$/, "");
+export function checkoutUrls(tierId: string) {
+  // Redirect destinations must never come from a caller-controlled header.
+  const base = new URL(process.env.APP_URL || site.url).origin;
   return {
     successUrl: `${base}/back-us/thanks?session_id={CHECKOUT_SESSION_ID}&tier=${tierId}`,
     cancelUrl: `${base}/back-us?canceled=1`,

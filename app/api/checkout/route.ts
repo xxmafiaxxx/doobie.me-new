@@ -10,14 +10,10 @@ export const dynamic = "force-dynamic";
  * Body: { tierId: string }
  */
 export async function POST(request: Request) {
-  const origin =
-    request.headers.get("origin") ||
-    request.headers.get("referer")?.replace(/\/$/, "") ||
-    "https://doobie.me";
-
   let body: { tierId?: string };
   try {
     body = await request.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid body");
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
@@ -28,7 +24,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { successUrl, cancelUrl } = checkoutUrls(origin, tier.id);
+    const { successUrl, cancelUrl } = checkoutUrls(tier.id);
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       payment_method_types: ["card"],

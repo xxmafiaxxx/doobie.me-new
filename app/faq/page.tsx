@@ -51,7 +51,7 @@ export default function FaqPage() {
         <div className="mx-auto mt-14 max-w-2xl rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
           <h2 className="text-xl font-semibold text-ink">Still have questions?</h2>
           <p className="mt-2 text-sm text-slate-600">
-            We're happy to help. Reach out and we'll get back to you within a business day.
+            We&apos;re happy to help. Reach out and we&apos;ll get back to you within a business day.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link href="/get-started" className="btn-primary">

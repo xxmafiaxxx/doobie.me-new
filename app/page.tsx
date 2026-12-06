@@ -266,7 +266,7 @@ export default function HomePage() {
             The fastest, cleanest way to move things across the city
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            We're reimagining last-mile delivery with autonomous drones — built
+            We&apos;re reimagining last-mile delivery with autonomous drones — built
             for speed, safety, and a zero-emission future.
           </p>
         </div>
@@ -370,7 +370,7 @@ export default function HomePage() {
               Launching across New York City
             </h2>
             <p className="mt-4 text-lg text-slate-600">
-              We're rolling out coverage hub by hub, starting in Manhattan,
+              We&apos;re rolling out coverage hub by hub, starting in Manhattan,
               Brooklyn, and Queens. As new launch sites come online, your
               neighborhood moves up the list.
             </p>
@@ -397,7 +397,7 @@ export default function HomePage() {
               </span>
             </div>
             <p className="mt-3 text-sm text-slate-600">
-              Join the waitlist and we'll notify you the moment drone delivery is
+              Join the waitlist and we&apos;ll notify you the moment drone delivery is
               live in your ZIP code — plus launch perks and partner pricing.
             </p>
             <div className="mt-5 space-y-3">

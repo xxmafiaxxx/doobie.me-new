@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, Download, Share2, Twitter, ArrowRight, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import ShareButton from "@/components/crowdfund/ShareButton";
+import { CheckCircle2, Download, Twitter, ArrowRight, ShieldCheck } from "lucide-react";
 import { stripe } from "@/lib/stripe";
 import { getTier, formatUSD } from "@/lib/crowdfund";
 import { site, absUrl } from "@/lib/site";
@@ -35,10 +37,11 @@ async function getSessionInfo(searchParams: { [k: string]: string | string[] | u
 }
 
 export default async function ThanksPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { [k: string]: string | string[] | undefined };
+  searchParams: Promise<{ [k: string]: string | string[] | undefined }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const { name, tier } = await getSessionInfo(searchParams);
   const certSrc = `/back-us/thanks/certificate.png?session_id=${
     typeof searchParams.session_id === "string" ? searchParams.session_id : ""
@@ -58,7 +61,7 @@ export default async function ThanksPage({
           Welcome aboard, {name.split(" ")[0]}
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-slate-600">
-          You're officially a <strong>{tier?.name}</strong> of Doobie Drone
+          You&apos;re officially a <strong>{tier?.name}</strong> of Doobie Drone
           Deliveries. Thank you for backing a homegrown Brooklyn company building
           the future of urban delivery.
         </p>
@@ -67,7 +70,8 @@ export default async function ThanksPage({
       {/* Certificate */}
       <div className="mt-12">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift">
-          <img
+          <Image
+            unoptimized
             src={certSrc}
             alt={`Doobie Drone Deliveries Founding Backer Certificate for ${name}`}
             className="block w-full"
@@ -89,14 +93,7 @@ export default async function ThanksPage({
             <Twitter className="h-4 w-4" aria-hidden="true" />
             Share on X
           </a>
-          <button
-            type="button"
-            onClick={() => navigator.share?.({ title: "I backed Doobie", url: absUrl("/back-us") }).catch(() => {})}
-            className="btn-ghost"
-          >
-            <Share2 className="h-4 w-4" aria-hidden="true" />
-            Share
-          </button>
+          <ShareButton url={absUrl("/back-us")} />
         </div>
       </div>
 

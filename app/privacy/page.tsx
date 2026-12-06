@@ -87,7 +87,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Changes to this policy">
         <p>
-          We may update this policy from time to time. We'll post the updated version here with a
+          We may update this policy from time to time. We&apos;ll post the updated version here with a
           revised date.
         </p>
       </LegalSection>

@@ -52,7 +52,7 @@ export default function ContactForm() {
         <CheckCircle2 className="mx-auto h-12 w-12 text-accent-600" aria-hidden="true" />
         <h3 className="mt-4 text-xl font-semibold text-ink">Message sent</h3>
         <p className="mt-2 text-sm text-slate-600">
-          Thanks for reaching out. We'll get back to you shortly.
+          Thanks for reaching out. We&apos;ll get back to you shortly.
         </p>
       </div>
     );

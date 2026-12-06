@@ -92,7 +92,7 @@ export default function AboutPage() {
             </h2>
             <div className="mt-5 space-y-4 text-slate-600">
               <p>
-                Cities are choked with delivery traffic, and it's only getting
+                Cities are choked with delivery traffic, and it&apos;s only getting
                 worse. Every meal, prescription, and package moved by car adds to
                 the congestion, emissions, and noise that come with last-mile
                 logistics.
@@ -103,8 +103,8 @@ export default function AboutPage() {
                 tailpipe emissions, and take pressure off the streets below.
               </p>
               <p>
-                We're not trying to replace couriers — we're building a new layer
-                of urban logistics that's faster, cleaner, and ready for the
+                We&apos;re not trying to replace couriers — we&apos;re building a new layer
+                of urban logistics that&apos;s faster, cleaner, and ready for the
                 density of a city like New York.
               </p>
             </div>
@@ -162,11 +162,11 @@ export default function AboutPage() {
               Backed by early believers
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight">
-              We're building this with the city
+              We&apos;re building this with the city
             </h2>
             <p className="mt-4 leading-relaxed text-slate-300">
-              Doobie is more than a delivery service — it's a movement toward a
-              smarter, greener way to move things. We're crowdfunding and
+              Doobie is more than a delivery service — it&apos;s a movement toward a
+              smarter, greener way to move things. We&apos;re crowdfunding and
               community-driven, with early supporters shaping how we launch.
             </p>
           </div>

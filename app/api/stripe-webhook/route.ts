@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import type Stripe from "stripe";
 import { saveLead, type Lead } from "@/lib/leads";
-import { addShares } from "@/lib/backers";
+import { creditPayment } from "@/lib/backers";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,8 +37,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid signature." }, { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object as Stripe.Checkout.Session;
+    if (session.payment_status !== "paid" || session.metadata?.campaign !== "doobie_founding_backers") {
+      return NextResponse.json({ received: true });
+    }
     const tierId = session.metadata?.tier_id ?? "unknown";
     const tierName = session.metadata?.tier_name ?? "Backer";
 
@@ -54,7 +57,7 @@ export async function POST(request: Request) {
       } ${session.currency?.toUpperCase() ?? ""} — session: ${session.id}`,
       createdAt: new Date().toISOString(),
     };
-    await saveLead(lead);
+
 
     // Credit symbolic shares on successful payment
     const email = session.customer_details?.email ?? session.customer_email;
@@ -65,7 +68,8 @@ export async function POST(request: Request) {
     const sharesToCredit = sharesFromMeta ?? amountUSD ?? 0;
 
     if (email && sharesToCredit > 0) {
-      await addShares(email, sharesToCredit);
+      const credited = await creditPayment(email, sharesToCredit, session.id);
+      if (credited) await saveLead(lead);
     }
   }
 

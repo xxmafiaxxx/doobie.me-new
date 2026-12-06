@@ -26,64 +26,64 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 const DATA_DIR = path.join(process.cwd(), ".backers");
-const DATA_FILE = path.join(DATA_DIR, "backers.json");
+const DATA_FILE = path.join(DATA_DIR, "store.json");
 
-let cache: Record<string, Backer> | null = null;
-
-async function load(): Promise<Record<string, Backer>> {
-  if (cache) return cache;
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf8");
-    cache = JSON.parse(raw);
-  } catch {
-    cache = {};
-  }
-  return cache!;
+interface Store {
+  backers: Record<string, Backer>;
+  payments: string[];
 }
 
-async function save(data: Record<string, Backer>) {
-  cache = data;
+// Exclusive filesystem lock coordinates workers sharing the same persistent disk.
+async function withStore<T>(fn: (store: Store) => Promise<T>): Promise<T> {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(data, null, 2), "utf8");
+  const lock = path.join(DATA_DIR, "store.lock");
+  const handle = await fs.open(lock, "wx");
+  try {
+    let store: Store;
+    try {
+      store = JSON.parse(await fs.readFile(DATA_FILE, "utf8"));
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+      let legacy: Record<string, Backer> = {};
+      try {
+        legacy = JSON.parse(await fs.readFile(path.join(DATA_DIR, "backers.json"), "utf8"));
+      } catch (legacyError) {
+        if ((legacyError as NodeJS.ErrnoException).code !== "ENOENT") throw legacyError;
+      }
+      store = { backers: legacy, payments: [] };
+    }
+    return await fn(store);
+  } finally {
+    await handle.close();
+    await fs.unlink(lock);
+  }
 }
 
 export async function getBacker(email: string): Promise<Backer | null> {
-  const data = await load();
-  return data[email.toLowerCase()] ?? null;
+  return withStore(async (store) => Object.prototype.hasOwnProperty.call(store.backers, email.toLowerCase()) ? store.backers[email.toLowerCase()] : null);
 }
 
-export async function upsertBacker(
-  email: string,
-  update: Partial<Omit<Backer, "email" | "createdAt">>
-): Promise<Backer> {
-  const data = await load();
-  const key = email.toLowerCase();
-  const existing = data[key];
-
-  const now = new Date().toISOString();
-  const backer: Backer = existing
-    ? {
-        ...existing,
-        ...update,
-        updatedAt: now,
-      }
-    : {
-        email: key,
-        name: update.name,
-        shares: update.shares ?? 0,
-        createdAt: now,
-        updatedAt: now,
-      };
-
-  data[key] = backer;
-  await save(data);
-  return backer;
-}
-
-export async function addShares(email: string, amount: number): Promise<Backer> {
-  const b = await getBacker(email);
-  const current = b?.shares ?? 0;
-  return upsertBacker(email, { shares: Math.max(0, current + amount) });
+/** Persist the receipt and its credit atomically; duplicate Stripe deliveries are harmless. */
+export async function creditPayment(email: string, amount: number, sessionId: string): Promise<boolean> {
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !sessionId) throw new Error("Invalid payment credit");
+  return withStore(async (store) => {
+    if (store.payments.includes(sessionId)) return false;
+    const key = email.trim().toLowerCase();
+    const existing = Object.prototype.hasOwnProperty.call(store.backers, key) ? store.backers[key] : undefined;
+    const now = new Date().toISOString();
+    store.backers[key] = {
+      ...existing,
+      email: key,
+      shares: (existing?.shares ?? 0) + amount,
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
+    };
+    store.payments.push(sessionId);
+    const temporary = `${DATA_FILE}.tmp`;
+    await fs.writeFile(temporary, JSON.stringify(store, null, 2), "utf8");
+    await fs.rename(temporary, DATA_FILE);
+    return true;
+  });
 }
 
 export function sharesToPercent(shares: number): string {
