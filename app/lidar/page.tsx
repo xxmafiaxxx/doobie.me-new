@@ -33,8 +33,8 @@ export default function LidarFundingPage() {
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>BUILT IN BROOKLYN. MAPPING WHAT COMES NEXT.</p>
-        <h1>The next big venture<br /><em>starts with a city scan.</em></h1>
-        <p className={styles.intro}>Live from Brooklyn, NYC — that’s the vision. We’re building toward a drone-powered live mapping network that turns city streets into spatial intelligence for the next generation of robots. Our ambition: a multimillion-dollar spatial-data venture.</p>
+        <h1>The robots are coming.<br /><em>Build the maps they need.</em></h1>
+        <p className={styles.intro}>The next big venture starts with a city scan. Live from Brooklyn, NYC — that’s the vision. We’re building toward a drone-powered live mapping network that turns city streets into spatial intelligence for the next generation of robots. Our ambition: a multimillion-dollar spatial-data venture.</p>
         <div className={styles.actions}><a href="#back" className={styles.primary}>Back the mapping mission <ArrowDown size={18} /></a><Link href="/lidar/map" className={styles.secondary}>Explore the map <ArrowRight size={18} /></Link></div>
         <p className={styles.note}>PRE-LAUNCH · No live feed yet. Business ambition is not a revenue forecast or guarantee. Proposed Brooklyn pilot subject to approvals and field planning.</p>
       </div>
