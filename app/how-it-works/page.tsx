@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import {
   ShoppingCart,
@@ -15,18 +15,7 @@ import { PageHeader, CtaBand } from "@/components/layout";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "How Drone Delivery Works — From Order to Doorstep",
-  description:
-    "See exactly how Doobie's autonomous drone delivery works: place your order, we pack and launch, the drone flies over traffic, and your package lands via contactless drop-off — in about 15 minutes.",
-  alternates: { canonical: "/how-it-works" },
-  openGraph: {
-    title: "How Drone Delivery Works — From Order to Doorstep",
-    description:
-      "Order, launch, fly, land. Here's how Doobie delivers by drone in about 15 minutes across New York City.",
-    url: "/how-it-works",
-  },
-};
+export const metadata = publicPageMetadata("/how-it-works");
 
 const steps = [
   {
@@ -77,6 +66,7 @@ const safety = [
 export default function HowItWorksPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/how-it-works")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

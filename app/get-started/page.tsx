@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import { Sparkles, Gift, Star, Bell } from "lucide-react";
 import WaitlistForm from "@/components/forms/WaitlistForm";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Get Early Access to Drone Delivery — Join the Waitlist",
-  description:
-    "Join the Doobie early-access waitlist for drone delivery in NYC. Get launch perks, discounted delivery rates, and priority when coverage goes live in your neighborhood. It's free to join.",
-  alternates: { canonical: "/get-started" },
-  openGraph: {
-    title: "Get Early Access to Drone Delivery — Join the Waitlist",
-    description:
-      "Be first in line when Doobie drone delivery launches in your NYC neighborhood. Launch perks, partner pricing, priority coverage.",
-    url: "/get-started",
-  },
-};
+export const metadata = publicPageMetadata("/get-started");
 
 const perks = [
   {
@@ -43,6 +32,7 @@ const perks = [
 export default function GetStartedPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/get-started")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

@@ -8,11 +8,11 @@ export const site = {
   name: "Doobie Drone Deliveries",
   shortName: "Doobie",
   legalName: "Doobie Drone Deliveries",
-  tagline: "Fast, autonomous, zero-emission drone delivery",
+  tagline: "Drone delivery and LiDAR mapping, built in Brooklyn",
   description:
-    "Doobie Drone Deliveries brings autonomous, zero-emission drone delivery to New York City — fresh food, pharmacy, retail and last-mile logistics delivered in minutes, not hours.",
+    "Doobie is a Brooklyn startup developing electric drone delivery and LiDAR city mapping in New York City. Explore delivery plans, mapping previews and robotics data opportunities.",
   // Canonical production origin. Used for absolute URLs in metadata + sitemap.
-  url: "https://doobie.me",
+  url: "https://www.doobie.me",
   locale: "en_US",
   email: "hello@doobie.me",
   phone: "+19294873802",

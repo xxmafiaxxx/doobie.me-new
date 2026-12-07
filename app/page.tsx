@@ -19,21 +19,10 @@ import Faq from "@/components/layout/Faq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { homeFaqs } from "@/lib/faqs";
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import DroneImage from "@/components/home/DroneImage";
 
-export const metadata: Metadata = {
-  title: "Drone Delivery in NYC — Fast, Autonomous & Zero-Emission",
-  description:
-    "Doobie Drone Deliveries brings autonomous drone delivery to New York City. Food, pharmacy, retail and last-mile logistics delivered in minutes — not hours. Join the early-access waitlist.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Drone Delivery in NYC — Fast, Autonomous & Zero-Emission",
-    description:
-      "Autonomous, zero-emission drone delivery across New York City. Delivered in minutes, not hours. Join the early-access waitlist.",
-    url: "/",
-  },
-};
+export const metadata = publicPageMetadata("/");
 
 const stats = [
   { value: "15 min", label: "Average delivery time", icon: Clock },
@@ -116,6 +105,7 @@ const faqs = homeFaqs;
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/")} />
       <JsonLd data={serviceSchema()} />
       <JsonLd data={faqSchema(faqs)} />
 

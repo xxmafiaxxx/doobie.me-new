@@ -1,30 +1,21 @@
 import type { MetadataRoute } from "next";
 import { allPosts } from "@/lib/posts";
 import { absUrl } from "@/lib/site";
+import { publicPages, type PublicPath } from "@/lib/seo";
 
 /**
- * Dynamic sitemap. Includes all static marketing routes plus every blog post,
- * each with lastmod and priority. Served at /sitemap.xml.
+ * Public canonical routes plus published posts. Static pages omit lastmod
+ * rather than pretending every deployment changed their content.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: absUrl("/lidar"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absUrl("/lidar/map"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: absUrl("/how-it-works"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absUrl("/use-cases"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absUrl("/service-areas"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absUrl("/pricing"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absUrl("/get-started"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absUrl("/back-us"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absUrl("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: absUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: absUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: absUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.6 },
-    { url: absUrl("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: absUrl("/terms"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: absUrl("/lidar"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absUrl("/lidar/map"), changeFrequency: "weekly", priority: 0.9 },
+    ...(Object.keys(publicPages) as PublicPath[]).map((path) => ({
+      url: absUrl(path),
+      changeFrequency: "monthly" as const,
+      priority: path === "/" ? 1 : path === "/privacy" || path === "/terms" ? 0.3 : 0.8,
+    })),
   ];
 
   const postRoutes: MetadataRoute.Sitemap = allPosts().map((p) => ({

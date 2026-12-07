@@ -1,48 +1,44 @@
 import { NextResponse } from "next/server";
-import { saveLead, forwardLead, isValidEmail, type Lead } from "@/lib/leads";
-
+import { saveLead } from "@/lib/leads";
+import { validateContact, sendContactEmail } from "@/lib/contact-mail";
+import { allowContact } from "@/lib/contact-rate-limit";
+import { site } from "@/lib/site";
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-/**
- * POST /api/contact — contact form submission.
- */
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+  const reader = request.body?.getReader();
+  if (!reader) return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  let body;
   try {
-    body = await request.json();
-    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid body");
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 24000) { await reader.cancel(); return NextResponse.json({ ok: false, error: "Your message is too long." }, { status: 413 }); }
+      chunks.push(value);
+    }
+    body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch { return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 }); }
+  const result = validateContact(body);
+  if (result.error) return NextResponse.json({ ok: false, error: result.error }, { status: 422 });
+  if (result.spam) return NextResponse.json({ ok: true });
+  const client = (request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim().slice(0, 100);
+  if (!allowContact(client)) return NextResponse.json({ ok: false, error: "Too many messages. Please wait a few minutes or email us directly." }, { status: 429, headers: { "Retry-After": "600" } });
+  const contact = result.contact!;
+  try {
+    const receipt = await sendContactEmail(contact, {
+      key: process.env.SENDGRID_API_KEY || process.env.SENDGRID_API,
+      from: process.env.SENDGRID_FROM_EMAIL || site.email,
+      to: process.env.CONTACT_TO_EMAIL || site.email,
+    });
+    console.info("[contact-mail] SendGrid accepted message", { accepted: receipt.accepted, messageId: receipt.messageId });
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
+    console.error("[contact-mail] Delivery not confirmed");
+    return NextResponse.json({ ok: false, error: "We couldn’t confirm your message was sent. Please email hello@doobie.me directly or try again later." }, { status: 503 });
   }
-
-  const email = String(body.email ?? "").trim();
-  const name = body.name ? String(body.name).trim().slice(0, 120) : undefined;
-  const subject = body.subject ? String(body.subject).trim().slice(0, 160) : undefined;
-  const message = body.message ? String(body.message).trim().slice(0, 4000) : "";
-
-  if (!isValidEmail(email)) {
-    return NextResponse.json(
-      { ok: false, error: "Please enter a valid email address." },
-      { status: 422 }
-    );
-  }
-  if (message.length < 5) {
-    return NextResponse.json(
-      { ok: false, error: "Please add a short message." },
-      { status: 422 }
-    );
-  }
-
-  const lead: Lead = {
-    kind: "contact",
-    email,
-    name,
-    message: [subject, message].filter(Boolean).join(" — "),
-    createdAt: new Date().toISOString(),
-  };
-
+  const lead = { kind: "contact" as const, email: contact.email, name: contact.name, message: `${contact.subject} — ${contact.message}`, createdAt: new Date().toISOString() };
   await saveLead(lead);
-  await forwardLead(lead);
-
   return NextResponse.json({ ok: true });
 }

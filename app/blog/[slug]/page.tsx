@@ -20,15 +20,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost((await params).slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: { absolute: `${post.title} | Doobie` },
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: { canonical: absUrl(`/blog/${post.slug}`) },
     authors: [{ name: post.author, url: absUrl("/") }],
     openGraph: {
       type: "article",
-      title: post.title,
+      title: `${post.title} | Doobie`,
       description: post.description,
-      url: `/blog/${post.slug}`,
+      url: absUrl(`/blog/${post.slug}`),
+      siteName: "Doobie Drone Deliveries",
+      locale: "en_US",
+      images: [{ url: absUrl("/opengraph-image"), width: 1200, height: 630, alt: post.title }],
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [post.author],
@@ -36,7 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      images: [absUrl("/opengraph-image")],
+      title: `${post.title} | Doobie`,
       description: post.description,
     },
   };

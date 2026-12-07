@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import {
   Utensils,
@@ -13,18 +13,7 @@ import { PageHeader, CtaBand } from "@/components/layout";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Drone Delivery Use Cases — Food, Pharmacy, Retail & B2B",
-  description:
-    "Explore what drones can deliver: food and groceries, pharmacy and medical supplies, retail and e-commerce orders, and last-mile business logistics — all flown fast and emission-free across NYC.",
-  alternates: { canonical: "/use-cases" },
-  openGraph: {
-    title: "Drone Delivery Use Cases — Food, Pharmacy, Retail & B2B",
-    description:
-      "One autonomous fleet powering food, pharmacy, retail and last-mile B2B delivery across New York City.",
-    url: "/use-cases",
-  },
-};
+export const metadata = publicPageMetadata("/use-cases");
 
 const useCases = [
   {
@@ -98,6 +87,7 @@ const useCases = [
 export default function UseCasesPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/use-cases")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

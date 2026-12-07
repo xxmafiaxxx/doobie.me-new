@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { HelpCircle, ArrowRight } from "lucide-react";
 import { PageHeader, Faq, CtaBand } from "@/components/layout";
@@ -6,22 +6,12 @@ import JsonLd from "@/components/seo/JsonLd";
 import { faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { allFaqs } from "@/lib/faqs";
 
-export const metadata: Metadata = {
-  title: "Drone Delivery FAQ — Speed, Safety, Cost & More",
-  description:
-    "Answers to common drone delivery questions: how fast is it, is it safe, how much it costs, what can be delivered, and how it works in NYC. Everything you need to know about Doobie drone delivery.",
-  alternates: { canonical: "/faq" },
-  openGraph: {
-    title: "Drone Delivery FAQ — Speed, Safety, Cost & More",
-    description:
-      "How fast, how safe, how much, and what can be delivered — all your drone delivery questions answered.",
-    url: "/faq",
-  },
-};
+export const metadata = publicPageMetadata("/faq");
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/faq")} />
       <JsonLd data={faqSchema(allFaqs)} />
       <JsonLd
         data={breadcrumbSchema([

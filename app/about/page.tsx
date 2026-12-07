@@ -1,22 +1,11 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import { Leaf, Zap, Users, Rocket, Target, Heart } from "lucide-react";
 import { PageHeader, CtaBand } from "@/components/layout";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About Doobie — A Drone Delivery Startup for NYC",
-  description:
-    "Doobie is a New York City drone delivery startup on a mission to make last-mile logistics fast, autonomous, and zero-emission. Learn about our mission, values, and the team building the future of urban delivery.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Doobie — A Drone Delivery Startup for NYC",
-    description:
-      "Our mission: fast, autonomous, zero-emission drone delivery for New York City.",
-    url: "/about",
-  },
-};
+export const metadata = publicPageMetadata("/about");
 
 const values = [
   {
@@ -62,6 +51,7 @@ function ShieldIcon({ className }: { className?: string }) {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/about")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

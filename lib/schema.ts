@@ -21,7 +21,6 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phone,
     description: site.description,
-    foundingDate: "2023",
     foundingLocation: {
       "@type": "Place",
       address: {
@@ -38,7 +37,6 @@ export function organizationSchema() {
       contactType: "customer support",
       telephone: site.phone,
       email: site.email,
-      contactOption: "TollFree",
       areaServed: "US",
       availableLanguage: ["English"],
     },
@@ -103,7 +101,7 @@ export function localBusinessSchema() {
   };
 }
 
-/** WebSite + SearchAction — enables sitelinks search box eligibility. */
+/** WebSite identity; no SearchAction because the site has no search endpoint. */
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",
@@ -122,25 +120,20 @@ export function serviceSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "Drone Delivery",
+    name: "Planned NYC drone delivery",
+    serviceType: "Planned Drone Delivery",
     provider: { "@id": `${absUrl("/")}#organization` },
     areaServed: {
       "@type": "City",
       name: "New York",
     },
     description:
-      "Autonomous, zero-emission drone delivery for food, pharmacy, retail and last-mile logistics across New York City — delivered in minutes.",
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "USD",
-      price: "0",
-      description: "Delivery fees vary by zone and partner. Early-access perks available.",
-      availability: "https://schema.org/PreOrder",
-    },
+      "Doobie is developing electric drone delivery for food, pharmacy, retail and last-mile logistics in New York City. Launch availability, coverage and delivery times are subject to confirmation.",
+    url: absUrl("/how-it-works"),
   };
 }
 
-/** FAQPage — eligible for FAQ rich results. Pass question/answer pairs. */
+/** FAQPage reflects the questions visible on a page; rich results are not guaranteed. */
 export function faqSchema(
   faqs: { question: string; answer: string }[]
 ) {
@@ -187,12 +180,13 @@ export function blogPostingSchema(args: {
     "@type": "BlogPosting",
     headline: args.title,
     description: args.description,
-    image: args.image ? absUrl(args.image) : absUrl("/logo.png"),
+    image: args.image ? new URL(args.image, site.url).href : absUrl("/opengraph-image"),
     datePublished: args.datePublished,
     dateModified: args.dateModified ?? args.datePublished,
     author: {
       "@type": "Organization",
       name: args.author ?? site.legalName,
+      url: absUrl("/about"),
     },
     publisher: { "@id": `${absUrl("/")}#organization` },
     mainEntityOfPage: {

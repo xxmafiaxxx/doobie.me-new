@@ -21,7 +21,7 @@ export function lidarMetadata(page: LidarPage): Metadata {
   const info = pages[page];
   const image = { url: absUrl("/lidar/opengraph-image"), width: 1200, height: 630, alt: "Doobie Spatial — proposed Brooklyn and NYC drone LiDAR mapping network" };
   return {
-    title: info.title,
+    title: { absolute: `${info.title} | Doobie` },
     description: info.description,
     alternates: { canonical: absUrl(info.path) },
     keywords: ["Brooklyn LiDAR mapping", "NYC drone mapping", "New York City LiDAR", "drone LiDAR crowdfunding", "robotics spatial data", "point cloud mapping", "LiDAR map demo", "proposed live city mapping"],

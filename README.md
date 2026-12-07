@@ -118,3 +118,11 @@ for installation, command semantics, deployment limits, and hardware verificatio
 The /lidar campaign uses /api/lidar/checkout with fixed server-side contribution tiers. Configure STRIPE_SECRET_KEY and APP_URL for Stripe-hosted checkout. Test keys create test payments only; production requires a live Stripe secret key. The /lidar/thanks page retrieves the session and only confirms a paid LiDAR contribution with the expected currency and amount.
 
 Configure STRIPE_WEBHOOK_SECRET for the existing /api/stripe-webhook endpoint and enable checkout.session.completed and checkout.session.async_payment_succeeded. LiDAR receipts are stored separately under .leads/lidar-payments on persistent disk; they never grant original delivery-campaign credits. Stripe remains the authoritative payment ledger. No card details are stored by this app.
+
+## Contact email through SendGrid
+
+The /contact form sends through the SendGrid Mail Send API. Set SENDGRID_API_KEY (or the existing production alias SENDGRID_API), SENDGRID_FROM_EMAIL to an authenticated sender, and CONTACT_TO_EMAIL to the destination inbox. Sender and recipient default to hello@doobie.me. Visitor addresses are Reply-To only; the browser cannot override the destination. The route returns success only after SendGrid accepts the message (HTTP 202). Acceptance is not an inbox delivery guarantee.
+
+Requests are size-limited and validated, with a honeypot and best-effort per-instance rate limit. A best-effort local lead copy runs after acceptance. Contact submissions no longer use the legacy lead webhook; waitlist forwarding is unchanged. Serverless local storage is not durable; SendGrid is the contact delivery channel. API credentials remain server-only. Use a clearly labeled test message after deploying and inspect Vercel logs for the SendGrid message ID.
+
+SEO verification: run node scripts/verify-seo.mjs https://www.doobie.me (or a local origin) to crawl sitemap pages, check canonical/share metadata and JSON-LD, verify social images, and confirm private/conversion pages stay out of indexing. Keep public/robots.txt and public/sitemap.xml absent: they override the maintained App Router metadata routes. Legacy local copies were preserved under _archive/seo-legacy-2026-12-07/.

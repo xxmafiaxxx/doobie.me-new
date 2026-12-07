@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import ServiceAreaMap from "@/components/map/ClientServiceAreaMap";
 import { MapPin, Check, Clock } from "lucide-react";
 import { PageHeader, CtaBand } from "@/components/layout";
@@ -6,18 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
 // Leaflet requires the browser; load the map client-side only.
-export const metadata: Metadata = {
-  title: "Drone Delivery Service Areas in NYC — Manhattan, Brooklyn & Queens",
-  description:
-    "See where Doobie drone delivery is launching across New York City. Live and coming-soon zones in Manhattan, Brooklyn, and Queens — plus how to get priority coverage in your neighborhood.",
-  alternates: { canonical: "/service-areas" },
-  openGraph: {
-    title: "Drone Delivery Service Areas in NYC",
-    description:
-      "Live and coming-soon drone delivery zones across Manhattan, Brooklyn and Queens. Check coverage and join the waitlist.",
-    url: "/service-areas",
-  },
-};
+export const metadata = publicPageMetadata("/service-areas");
 
 const zones = [
   {
@@ -45,6 +34,7 @@ const zones = [
 export default function ServiceAreasPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/service-areas")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import {
   Plane,
@@ -20,18 +20,7 @@ import { crowdfund, tiers, formatUSD, goalProgress } from "@/lib/crowdfund";
 import { site, absUrl } from "@/lib/site";
 import DroneImage from "@/components/home/DroneImage";
 
-export const metadata: Metadata = {
-  title: "Back Doobie — Fund Brooklyn's Homegrown Drone Delivery Startup",
-  description:
-    "Back Doobie Drone Deliveries, a homegrown Brooklyn startup building fast, zero-emission drone delivery for NYC. Become a Founding Backer and get a personalized certificate, delivery credit, and launch perks.",
-  alternates: { canonical: "/back-us" },
-  openGraph: {
-    title: "Back Doobie — Fund Brooklyn's Homegrown Drone Delivery Startup",
-    description:
-      "Become a Founding Backer of Doobie, a Brooklyn drone delivery startup. Personalized certificate, delivery credit, and launch perks.",
-    url: "/back-us",
-  },
-};
+export const metadata = publicPageMetadata("/back-us");
 
 const reasons = [
   {
@@ -101,6 +90,7 @@ export default function BackUsPage() {
 
   return (
     <>
+      <JsonLd data={publicPageSchema("/back-us")} />
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd
         data={breadcrumbSchema([

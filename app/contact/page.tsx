@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import ServiceAreaMap from "@/components/map/ClientServiceAreaMap";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { PageHeader } from "@/components/layout";
@@ -8,17 +8,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 // ContactPoint map is static; keep client-only to satisfy Leaflet.
-export const metadata: Metadata = {
-  title: "Contact Doobie Drone Deliveries",
-  description:
-    "Get in touch with Doobie Drone Deliveries — questions about drone delivery, business partnerships, investing, or press. Reach our NYC team by email or phone.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Doobie Drone Deliveries",
-    description: "Questions, partnerships, investing or press — reach our NYC team.",
-    url: "/contact",
-  },
-};
+export const metadata = publicPageMetadata("/contact");
 
 const channels = [
   {
@@ -48,6 +38,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/contact")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { PageHeader, CtaBand } from "@/components/layout";
@@ -7,18 +7,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { allPosts } from "@/lib/posts";
 import { absUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Drone Delivery Blog — Insights from Doobie",
-  description:
-    "The Doobie blog covers how drone delivery works, safety, speed, sustainability, use cases, and the future of autonomous last-mile logistics in New York City.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "Drone Delivery Blog — Insights from Doobie",
-    description:
-      "How drone delivery works, safety, speed, sustainability, and the future of last-mile logistics.",
-    url: "/blog",
-  },
-};
+export const metadata = publicPageMetadata("/blog");
 
 // Stable list for sitemap + static rendering.
 export const dynamic = "force-static";
@@ -29,6 +18,7 @@ export default function BlogIndex() {
 
   return (
     <>
+      <JsonLd data={publicPageSchema("/blog")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

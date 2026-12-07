@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import LegalLayout, { LegalSection } from "@/components/layout/LegalLayout";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Doobie Drone Deliveries collects, uses, and protects your personal information when you use our website and drone delivery services.",
-  alternates: { canonical: "/privacy" },
-  robots: { index: true, follow: true },
-};
+export const metadata = publicPageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (
+    <>
+    <JsonLd data={publicPageSchema("/privacy")} />
     <LegalLayout
       title="Privacy Policy"
       description="Your privacy matters. This policy explains what we collect and how we use it."
@@ -92,5 +89,6 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
     </LegalLayout>
+    </>
   );
 }

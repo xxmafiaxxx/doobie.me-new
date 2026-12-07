@@ -1,22 +1,11 @@
-import type { Metadata } from "next";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { Check, Sparkles, Building2, Users } from "lucide-react";
 import { PageHeader, CtaBand } from "@/components/layout";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Drone Delivery Pricing — Plans for Customers & Businesses",
-  description:
-    "Simple, transparent drone delivery pricing. Per-delivery rates for everyday customers, early-access perks, and custom partner plans for businesses. No fuel surcharges, no surge pricing.",
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: "Drone Delivery Pricing — Customers & Businesses",
-    description:
-      "Per-delivery pricing, early-access perks, and custom partner plans. No surge pricing, zero emissions.",
-    url: "/pricing",
-  },
-};
+export const metadata = publicPageMetadata("/pricing");
 
 const tiers = [
   {
@@ -89,6 +78,7 @@ const faqInline = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={publicPageSchema("/pricing")} />
       <JsonLd
         data={breadcrumbSchema([
           { label: "Home", href: "/" },

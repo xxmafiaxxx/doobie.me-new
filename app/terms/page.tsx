@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { publicPageMetadata, publicPageSchema } from "@/lib/seo";
 import LegalLayout, { LegalSection } from "@/components/layout/LegalLayout";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description:
-    "The terms that govern your use of the Doobie Drone Deliveries website and our early-access waitlist.",
-  alternates: { canonical: "/terms" },
-  robots: { index: true, follow: true },
-};
+export const metadata = publicPageMetadata("/terms");
 
 export default function TermsPage() {
   return (
+    <>
+    <JsonLd data={publicPageSchema("/terms")} />
     <LegalLayout
       title="Terms of Service"
       description="The terms for using our website and joining the early-access waitlist."
@@ -85,5 +82,6 @@ export default function TermsPage() {
         </p>
       </LegalSection>
     </LegalLayout>
+    </>
   );
 }
