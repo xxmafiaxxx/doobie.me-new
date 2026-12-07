@@ -7,7 +7,7 @@ import Analytics from "@/components/seo/Analytics";
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const consolePage = pathname === "/login" || pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+  const consolePage = pathname === "/lidar" || pathname.startsWith("/lidar/") || pathname === "/login" || pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   if (consolePage) return <main id="main">{children}</main>;
   return <><Analytics /><Header /><main id="main">{children}</main><Footer /></>;
 }

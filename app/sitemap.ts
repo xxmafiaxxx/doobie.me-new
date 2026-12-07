@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absUrl("/lidar"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: absUrl("/lidar/map"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: absUrl("/how-it-works"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: absUrl("/use-cases"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
