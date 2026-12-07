@@ -112,3 +112,9 @@ Register an aircraft and install the Python onboard agent with its one-time key.
 Betaflight is telemetry only; ArduPilot/PX4 mode commands require explicit server
 and agent configuration. See [gateway setup and protocol documentation](gateway/README.md)
 for installation, command semantics, deployment limits, and hardware verification.
+
+## LiDAR contributions
+
+The /lidar campaign uses /api/lidar/checkout with fixed server-side contribution tiers. Configure STRIPE_SECRET_KEY and APP_URL for Stripe-hosted checkout. Test keys create test payments only; production requires a live Stripe secret key. The /lidar/thanks page retrieves the session and only confirms a paid LiDAR contribution with the expected currency and amount.
+
+Configure STRIPE_WEBHOOK_SECRET for the existing /api/stripe-webhook endpoint and enable checkout.session.completed and checkout.session.async_payment_succeeded. LiDAR receipts are stored separately under .leads/lidar-payments on persistent disk; they never grant original delivery-campaign credits. Stripe remains the authoritative payment ledger. No card details are stored by this app.

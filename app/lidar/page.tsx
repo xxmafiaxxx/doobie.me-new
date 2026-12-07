@@ -1,12 +1,15 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Crosshair, Layers3, Map, Plane, Radio, ScanLine, ShieldCheck, Target, Database, RefreshCw } from "lucide-react";
 import DroneMedia from "@/components/lidar/DroneMedia";
+import LidarDonateButton from "@/components/lidar/LidarDonateButton";
+import CheckoutNotice from "@/components/lidar/CheckoutNotice";
 import JsonLd from "@/components/seo/JsonLd";
 import { lidarMetadata, lidarSchemas } from "@/lib/lidar-seo";
-import Link from "next/link";
-import { ArrowDown, ArrowRight, Crosshair, Layers3, Map, Plane, Radio, ScanLine, ShieldCheck } from "lucide-react";
+import { lidarTiers } from "@/lib/lidar-campaign";
 import styles from "./funding.module.css";
 
 export const metadata = lidarMetadata("funding");
-
 const budget = [
   { name: "Mapping drones", detail: "Aircraft, batteries & flight equipment", amount: 30000 },
   { name: "LiDAR payloads", detail: "Sensors, mounts & calibration", amount: 24000 },
@@ -14,55 +17,57 @@ const budget = [
   { name: "Data processing", detail: "Compute, storage & map publishing", amount: 8000 },
   { name: "Field operations", detail: "Pilot survey preparation & equipment", amount: 5000 },
 ];
-const tiers = [
-  { name: "Community backer", price: 50, label: "Help put the first scan on the map.", perks: ["Campaign and equipment updates", "Public map preview access", "Optional recognition as a supporter"] },
-  { name: "Mapping supporter", price: 250, label: "Bring better city data within reach.", perks: ["All community backer updates", "Invitations to project briefings", "A voice in proposed survey priorities"] },
-  { name: "Robotics partner", price: 2500, label: "Help shape data your robots can use.", perks: ["Discuss a pilot mapping area", "Review proposed data specifications", "Discuss a separate commercial license"] },
-];
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
-const interest = (name: string, price: number) => `mailto:hello@doobie.me?subject=${encodeURIComponent(`LiDAR campaign interest — ${name}`)}&body=${encodeURIComponent(`I am interested in the proposed ${name} contribution of ${money(price)}. Please send me campaign details when available. I understand this email does not make a payment or reserve a reward.`)}`;
+const faqs = [
+  { q: "What does my contribution fund?", a: "Your one-time contribution supports the proposed Brooklyn LiDAR mapping program: aircraft, LiDAR sensors, positioning equipment, processing, and field operations. The $75,000 equipment budget is a proposed goal, not a claim about money already raised." },
+  { q: "Is the city map live yet?", a: "The current explorer is a demonstration with synthetic point clouds and sample flight paths. Live mapping is our ambition. Flights, coverage, survey accuracy, and publication depend on approvals, equipment, field planning, and validation." },
+  { q: "Does backing the project buy equity or a data license?", a: "No. Contributions support the project and do not buy equity, ownership, an investment return, or a commercial data license. Contributions are not represented as tax-deductible charitable donations. Robotics data access will be agreed through a separate license." },
+  { q: "Can my robotics company request an area?", a: "Yes. Contact us with your area of interest, intended use, required format, accuracy, and refresh schedule. We can discuss a proposed pilot and scope. No dataset availability or delivery date is promised by making a contribution." },
+];
 
 export default function LidarFundingPage() {
   return <div className={styles.page}>
     <JsonLd data={lidarSchemas("funding")} />
     <header className={styles.header}>
       <Link href="/" className={styles.logo}><ScanLine size={27} /><strong>doobie<span> / spatial</span></strong></Link>
-      <nav aria-label="Spatial navigation"><Link href="/lidar/map"><Map size={16} /> Map explorer</Link><a href="#back" aria-current="page">Fund the mission <ArrowRight size={16} /></a></nav>
+      <nav aria-label="Spatial navigation"><a href="#footage">The view from above</a><Link href="/lidar/map"><Map size={16} /> Map explorer</Link><a href="#back" className={styles.navCta}>Fund the mission <ArrowRight size={16} /></a></nav>
     </header>
-    <div className={styles.status}><span><i /> NYC MAPPING INITIATIVE</span><span>PRE-LAUNCH · FUNDING INTEREST OPEN</span></div>
+    <div className={styles.status}><span><i /> BROOKLYN, NYC / SPATIAL INTELLIGENCE</span><span>CONTRIBUTIONS OPEN · SURVEYS IN DEVELOPMENT</span></div>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>BUILT IN BROOKLYN. MAPPING WHAT COMES NEXT.</p>
         <h1>The robots are coming.<br /><em>Build the maps they need.</em></h1>
-        <p className={styles.intro}>The next big venture starts with a city scan. Live from Brooklyn, NYC — that’s the vision. We’re building toward a drone-powered live mapping network that turns city streets into spatial intelligence for the next generation of robots. Our ambition: a multimillion-dollar spatial-data venture.</p>
-        <div className={styles.actions}><a href="#back" className={styles.primary}>Back the mapping mission <ArrowDown size={18} /></a><Link href="/lidar/map" className={styles.secondary}>Explore the map <ArrowRight size={18} /></Link></div>
-        <p className={styles.note}>PRE-LAUNCH · No live feed yet. Business ambition is not a revenue forecast or guarantee. Proposed Brooklyn pilot subject to approvals and field planning.</p>
+        <p className={styles.intro}>The next big venture starts with a city scan. Live from Brooklyn, NYC — that’s the vision. Help build a drone-powered mapping network that turns our city into spatial intelligence for the next generation of robots.</p>
+        <div className={styles.actions}><a href="#back" className={styles.primary}>Power the first scan <ArrowDown size={18} /></a><a href="#footage" className={styles.secondary}>Watch the city from above <ArrowRight size={18} /></a></div>
+        <p className={styles.note}>Our ambition: a multimillion-dollar spatial-data venture. Surveys are in development; the map currently shows demonstration data. Flights are subject to approvals and field planning.</p>
       </div>
-      <div className={styles.scan} aria-label="Illustrative LiDAR city point cloud, not survey data">
-        <div className={styles.scanTop}><span><Crosshair size={15} /> CITY SCAN / CONCEPT VIEW</span><span>NYC</span></div>
-        <svg viewBox="0 0 600 390" role="img" aria-label="An illustrative city skyline made of cyan survey points">
-          <defs><pattern id="lidar-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#69e4e9" /></pattern></defs>
-          <g fill="url(#lidar-dots)" stroke="#49b9c4" strokeWidth="0.6">
-            <path d="M30 280 565 315 380 380 10 328Z" />
-            {Array.from({ length: 19 }, (_, i) => { const x = 40 + (i % 7) * 72; const y = 170 + Math.floor(i / 7) * 50; const h = 45 + (i * 37) % 115; return <g key={i}><path d={`M${x} ${y}v${-h}l35 -16 22 18v${h}l-22 16Z`} /><path d={`M${x} ${y-h}l35 17 22 -15M${x+35} ${y-h+17}v${h}`} fill="none" /></g>; })}
-          </g><path d="M80 320 490 145" stroke="#e8c87a" strokeDasharray="5 8" opacity=".75" /><circle cx="295" cy="229" r="18" fill="#0e2933" stroke="#e8c87a" /><path d="m286 232 9-14 9 14-9-3Z" fill="#e8c87a" />
-        </svg>
-        <div className={styles.scanBottom}><span>ILLUSTRATIVE POINT CLOUD</span><span>NOT LIVE TELEMETRY</span></div>
+      <div className={styles.heroVisual}>
+        <Image src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1400&q=90" alt="Quadcopter drone flying against the sky, illustrating the aircraft behind our mapping ambition" fill priority sizes="(max-width: 900px) 100vw, 48vw" />
+        <div className={styles.visualShade} />
+        <div className={styles.visualTop}><span><Crosshair size={15} /> AIRCRAFT / REFERENCE VIEW</span><span>BK — NYC</span></div>
+        <div className={styles.reticle} aria-hidden="true"><span /><i /></div>
+        <div className={styles.scanLine} aria-hidden="true" />
+        <div className={styles.visualBottom}><span>THE NEXT LAYER<br /><strong>OF THE CITY.</strong></span><p>DRONE IMAGERY / ILLUSTRATIVE EQUIPMENT<br />NOT OUR DEPLOYED FLEET OR A LIVE FEED</p></div>
       </div>
     </section>
+    <div className={styles.signalStrip} aria-label="Program focus"><span><Plane size={17} /> DRONE CAPTURE</span><b>+</b><span><ScanLine size={17} /> LiDAR SENSING</span><b>+</b><span><Target size={17} /> PRECISE POSITIONING</span><b>=</b><span className={styles.signalResult}>SPATIAL DATA FOR ROBOTICS <ArrowUpRightIcon /></span></div>
     <section className={styles.mission} aria-label="Mapping mission">
-      <div><Radio /><h2>Capture the city</h2><p>Our goal: approved drone surveys with LiDAR and precise GPS positioning, followed by quality checks before publication.</p></div>
-      <div><Layers3 /><h2>Publish the context</h2><p>Explore proposed coverage and sample overlays on a geographic map. Public previews make the project visible to everyone.</p></div>
-      <div><Plane /><h2>Power robotic clients</h2><p>Start with robotics pilots, then pursue recurring dataset licenses and survey-refresh contracts for localization, simulation, and route planning.</p></div>
+      <div><Radio /><p className={styles.eyebrow}>FROM THE AIR</p><h2>Capture the city.</h2><p>Equip a drone fleet to scan urban environments with LiDAR and precise GPS positioning, with approved operations and quality checks before publication.</p></div>
+      <div><Layers3 /><p className={styles.eyebrow}>ON THE MAP</p><h2>Make the invisible visible.</h2><p>Publish coverage and spatial previews on a city map people can explore. Open a new perspective on familiar streets, blocks, and waterfronts.</p></div>
+      <div><Plane /><p className={styles.eyebrow}>FOR THE NEXT WAVE</p><h2>Give robots context.</h2><p>Build toward verified point clouds for localization, simulation, and route planning through paid pilots, dataset licenses, and survey-refresh contracts.</p></div>
     </section>
     <DroneMedia />
     <section className={styles.funding} id="back">
-      <div className={styles.sectionTitle}><div><p className={styles.eyebrow}>THE EQUIPMENT FUND</p><h2>From first flight<br />to first useful dataset.</h2></div><p>We’re gathering interest before launching paid contributions. The proposed pilot budget covers the tools needed to collect, position, process, and share our first scans.</p></div>
-      <div className={styles.budgetGrid}><div className={styles.goal}><span>PROPOSED FUNDING GOAL</span><strong>$75,000</strong><p>Campaign in preparation</p><div className={styles.goalLine} /><small>Payments are not open. No funding totals or backer counts are being claimed.</small></div><div className={styles.budget}>{budget.map(item => <div key={item.name}><div><strong>{item.name}</strong><span>{item.detail}</span></div><b>{money(item.amount)}</b></div>)}</div></div>
-      <div className={styles.tiers}>{tiers.map((tier, index) => <article key={tier.name} className={index === 1 ? styles.featured : undefined}><span className={styles.eyebrow}>PROPOSED CONTRIBUTION</span><h3>{tier.name}</h3><strong className={styles.price}>{money(tier.price)}</strong><p>{tier.label}</p><ul>{tier.perks.map(perk => <li key={perk}>{perk}</li>)}</ul><a href={interest(tier.name, tier.price)}>Register interest <ArrowRight size={17} /></a></article>)}</div>
-      <p className={styles.disclosure}><ShieldCheck size={17} /> Opens an email to our team. No payment is charged. Contributions, rewards, flight areas, and delivery dates will be confirmed before a paid campaign launches. Contributions would not purchase equity or a data license.</p>
+      <CheckoutNotice />
+      <div className={styles.sectionTitle}><div><p className={styles.eyebrow}>FUND THE HARDWARE. BUILD THE NETWORK.</p><h2>The first flight<br />starts with you.</h2></div><p>Back the equipment that makes the vision possible. Choose a one-time contribution and continue to secure Stripe checkout. Every tier supports the same Brooklyn mapping mission.</p></div>
+      <div className={styles.budgetGrid}><div className={styles.goal}><span>PROPOSED EQUIPMENT FUND</span><strong>$75,000</strong><p>Aircraft. Sensors. A new perspective.</p><div className={styles.goalLine} /><small>Planned pilot budget. No funding totals or backer counts are being claimed. Survey dates and coverage are not yet confirmed.</small></div><div className={styles.budget}>{budget.map(item => <div key={item.name}><div><strong>{item.name}</strong><span>{item.detail}</span></div><b>{money(item.amount)}</b></div>)}</div></div>
+      <div className={styles.tiers}>{lidarTiers.map((tier, index) => <article key={tier.id} className={index === 1 ? styles.featured : undefined}><span className={styles.eyebrow}>{index === 1 ? "POWER THE PAYLOAD" : "ONE-TIME CONTRIBUTION"}</span><h3>{tier.name}</h3><strong className={styles.price}>{money(tier.amount)}</strong><p>{tier.label}</p><ul>{tier.perks.map(perk => <li key={perk}>{perk}</li>)}</ul><LidarDonateButton tierId={tier.id} amount={tier.amount} /></article>)}</div>
+      <p className={styles.disclosure}><ShieldCheck size={17} /> One-time contributions support LiDAR equipment and project operations. They do not buy equity, ownership, an investment return, or a data license, and are not represented as tax-deductible charitable donations. Flight areas, launch dates, and dataset availability are not guaranteed. Payment is handled by Stripe.</p>
     </section>
-    <section className={styles.data}><div><p className={styles.eyebrow}>FOR ROBOTICS & SPATIAL TEAMS</p><h2>The robots are coming.<br />Build the maps they need.</h2><p>Our thesis: as companies deploy robots into real cities, demand will grow for detailed, current spatial data. We aim to help robotics teams evaluate environments, support localization, and build simulations with verified LiDAR surveys. Paid pilots, recurring data licenses, and survey-refresh contracts are our proposed business model. Start in Brooklyn. Prove the data. Grow with the robots.</p><a className={styles.primary} href="mailto:hello@doobie.me?subject=LiDAR%20data%20licensing%20inquiry">Discuss data licensing <ArrowRight size={18} /></a></div><div className={styles.spec}><div><span>PUBLIC ACCESS</span><strong>Coverage & sample overlays</strong><p>Explore the demonstration map now. Verified survey previews are planned after collection.</p></div><div><span>PROPOSED LICENSED DELIVERY</span><strong>LAS / LAZ · GeoJSON</strong><p>Point clouds and geographic features, with capture dates, coordinate reference systems, coverage, and quality metadata. Pricing, accuracy, refresh schedules, and usage rights agreed per project.</p></div><Link href="/lidar/map">Open the map explorer <ArrowRight size={17} /></Link></div></section>
+    <section className={styles.data}><div><p className={styles.eyebrow}>THE BUSINESS BEYOND THE FIRST FLIGHT</p><h2>Robots need more<br />than a street address.</h2><p>They need context: the shape of a block, the structure of a streetscape, a world they can localize within. Our thesis is simple: as companies deploy robots into real cities, demand will grow for detailed, current spatial data.</p><p>Start in Brooklyn. Prove the data. Grow with the robots.</p><a className={styles.primary} href="mailto:hello@doobie.me?subject=LiDAR%20data%20licensing%20inquiry">Talk robotics data <ArrowRight size={18} /></a></div><div className={styles.spec}><div><Database /><span>PROPOSED DATA LICENSING</span><strong>Point clouds with a purpose.</strong><p>LAS / LAZ point clouds and derived GeoJSON features, with capture dates, coordinate systems, coverage, and quality metadata agreed per project.</p></div><div><RefreshCw /><span>PROPOSED RECURRING REVENUE</span><strong>The city changes. The map should too.</strong><p>Paid robotics pilots, recurring dataset licenses, and contracted survey refreshes are our planned business model. Commercial terms and usage rights are agreed separately.</p></div><Link href="/lidar/map">Explore the demonstration map <ArrowRight size={17} /></Link></div></section>
+    <section className={styles.faq}><div><p className={styles.eyebrow}>BEFORE YOU BACK THE MISSION</p><h2>A clear view<br />of what comes next.</h2></div><div>{faqs.map(faq => <details key={faq.q}><summary>{faq.q}<span aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</div></section>
+    <section className={styles.finalCta}><p className={styles.eyebrow}>FROM BROOKLYN. FOR WHAT’S NEXT.</p><h2>Put the future<br /><em>on the map.</em></h2><a href="#back" className={styles.primary}>Fund the mapping mission <ArrowRight size={18} /></a><Link href="/lidar/map">Explore the city map ↗</Link></section>
     <footer className={styles.footer}><Link href="/">© Doobie · Spatial mapping initiative</Link><span>Built in Brooklyn, NYC</span><a href="mailto:hello@doobie.me">hello@doobie.me</a></footer>
   </div>;
 }
+function ArrowUpRightIcon() { return <ArrowRight size={16} style={{ transform: "rotate(-35deg)" }} />; }

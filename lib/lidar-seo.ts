@@ -7,7 +7,7 @@ const pages = {
     path: "/lidar",
     name: "Brooklyn & NYC Drone LiDAR Mapping",
     title: "Brooklyn & NYC Drone LiDAR Mapping | Fund the Fleet",
-    description: "Help fund a proposed Brooklyn and NYC drone LiDAR mapping fleet. Explore the city map demo and discuss future point-cloud data licenses for robotics.",
+    description: "Support Brooklyn and NYC drone LiDAR mapping with a one-time Stripe contribution. Watch drone footage, explore the city map demo and discuss robotics data licenses.",
   },
   map: {
     path: "/lidar/map",
@@ -61,7 +61,7 @@ export function lidarSchemas(page: LidarPage): Record<string, unknown> {
         "@type": "Service", "@id": serviceId,
         name: "Proposed Brooklyn and NYC drone LiDAR mapping program",
         serviceType: "Planned aerial LiDAR surveying and robotics spatial data licensing",
-        description: "Prelaunch drone LiDAR mapping initiative seeking equipment funding interest. Live surveys, point-cloud publication and commercial data licenses are planned, subject to approvals, survey validation and agreed terms. Current map data is synthetic demonstration data.",
+        description: "Prelaunch drone LiDAR mapping initiative accepting one-time equipment funding contributions through Stripe. Live surveys, point-cloud publication and commercial data licenses are planned, subject to approvals, survey validation and agreed terms. Current map data is synthetic demonstration data.",
         url: absUrl("/lidar"), provider: organization,
         areaServed: [
           { "@type": "Place", name: "Brooklyn, New York City" },

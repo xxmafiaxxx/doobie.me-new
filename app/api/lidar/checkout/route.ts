@@ -1,0 +1,22 @@
+import { NextResponse } from "next/server";
+import { stripe } from "@/lib/stripe";
+import { lidarCheckoutParams } from "@/lib/lidar-campaign";
+import { site } from "@/lib/site";
+export const runtime = "nodejs";
+export async function POST(request: Request) {
+  let body;
+  try {
+    body = await request.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid body");
+  } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const params = lidarCheckoutParams(body.tierId, process.env.APP_URL || site.url);
+  if (!params) return NextResponse.json({ error: "Choose a valid LiDAR contribution." }, { status: 400 });
+  try {
+    const session = await stripe().checkout.sessions.create(params);
+    if (!session.url) throw new Error("Missing checkout URL");
+    return NextResponse.json({ url: session.url });
+  } catch {
+    console.error("[lidar-checkout] Stripe checkout unavailable");
+    return NextResponse.json({ error: "Secure checkout is unavailable right now. Try again or contact hello@doobie.me." }, { status: 503 });
+  }
+}

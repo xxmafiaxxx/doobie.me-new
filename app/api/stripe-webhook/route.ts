@@ -3,6 +3,8 @@ import { stripe } from "@/lib/stripe";
 import type Stripe from "stripe";
 import { saveLead, type Lead } from "@/lib/leads";
 import { creditPayment } from "@/lib/backers";
+import { LIDAR_CAMPAIGN, isPaidLidarSession } from "@/lib/lidar-campaign";
+import { recordLidarPayment } from "@/lib/lidar-payments";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,6 +41,16 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object as Stripe.Checkout.Session;
+    if (session.metadata?.campaign === LIDAR_CAMPAIGN) {
+      if (!isPaidLidarSession(session)) return NextResponse.json({ received: true });
+      try {
+        await recordLidarPayment({ sessionId: session.id, tierId: session.metadata.tier_id, amountCents: session.amount_total!, currency: session.currency!, email: session.customer_details?.email ?? session.customer_email ?? null, receivedAt: new Date().toISOString() });
+      } catch {
+        console.error("[lidar-webhook] Could not save contribution receipt");
+        return NextResponse.json({ error: "Receipt persistence unavailable. Retry delivery." }, { status: 500 });
+      }
+      return NextResponse.json({ received: true });
+    }
     if (session.payment_status !== "paid" || session.metadata?.campaign !== "doobie_founding_backers") {
       return NextResponse.json({ received: true });
     }
