@@ -15,8 +15,15 @@ export async function POST(request: Request) {
     const session = await stripe().checkout.sessions.create(params);
     if (!session.url) throw new Error("Missing checkout URL");
     return NextResponse.json({ url: session.url });
-  } catch {
-    console.error("[lidar-checkout] Stripe checkout unavailable");
+  } catch (error) {
+    // Keep credentials and provider messages out of both logs and the response.
+    const diagnostic = error as { type?: string; code?: string; statusCode?: number };
+    console.error("[lidar-checkout] Stripe checkout unavailable", {
+      configured: Boolean(process.env.STRIPE_SECRET_KEY),
+      type: diagnostic.type ?? "configuration_or_network",
+      code: diagnostic.code ?? null,
+      status: diagnostic.statusCode ?? null,
+    });
     return NextResponse.json({ error: "Secure checkout is unavailable right now. Try again or contact hello@doobie.me." }, { status: 503 });
   }
 }
