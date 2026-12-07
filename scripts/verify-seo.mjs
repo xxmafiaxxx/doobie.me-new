@@ -2,6 +2,8 @@
 /** Run: node scripts/verify-seo.mjs [http://localhost:3012|https://www.doobie.me] */
 const origin = new URL(process.argv[2] || "https://www.doobie.me").origin;
 const canonicalOrigin = "https://www.doobie.me";
+const canonicalUrl = value => { try { return new URL(value).href; } catch { return ""; } };
+const requiredPaths = ["/", "/about", "/how-it-works", "/use-cases", "/service-areas", "/pricing", "/get-started", "/back-us", "/faq", "/blog", "/contact", "/privacy", "/terms", "/lidar", "/lidar/map"];
 const failures = [];
 const warnings = [];
 const results = [];
@@ -36,7 +38,7 @@ async function auditPublic(path) {
   check(titleCount === 1 && title.length > 0, path, "expected one non-empty title");
   check(Boolean(description), path, "missing description");
   check(canonicals.length === 1, path, `expected one canonical, found ${canonicals.length}`);
-  check(canonicals[0] === new URL(path, canonicalOrigin).href, path, `canonical is ${canonicals[0] || "missing"}`);
+  check(canonicalUrl(canonicals[0]) === new URL(path, canonicalOrigin).href, path, `canonical is ${canonicals[0] || "missing"}`);
   check(!noindex(meta, response), path, "public sitemap page is noindex");
   check([...html.matchAll(/<h1\b[^>]*>/gi)].length === 1, path, "expected exactly one h1");
   for (const key of ["og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]) check(Boolean(meta.get(key)), path, `missing ${key}`);
@@ -46,7 +48,7 @@ async function auditPublic(path) {
     try { images.add(new URL(image).href); }
     catch { check(false, path, `${key} must be an absolute URL`); }
   }
-  check(meta.get("og:url") === new URL(path, canonicalOrigin).href, path, "og:url differs from canonical");
+  check(canonicalUrl(meta.get("og:url")) === new URL(path, canonicalOrigin).href, path, "og:url differs from canonical");
   for (const [value, seen, label] of [[title, titles, "title"], [description, descriptions, "description"]]) {
     if (!value) continue;
     check(!seen.has(value), path, `duplicate ${label} shared with ${seen.get(value)}`);
@@ -99,6 +101,7 @@ try {
     check(!/^\/(?:api|login|dashboard|backer-dashboard)(?:\/|$)|\/(?:thanks)(?:\/|$)/.test(parsed.pathname), "/sitemap.xml", `private/conversion URL ${url}`);
     paths.push(parsed.pathname);
   }
+  for (const path of requiredPaths) check(paths.includes(path), "/sitemap.xml", `missing public route ${path}`);
   for (const path of paths) await auditPublic(path);
   for (const image of images) {
     const published = new URL(image);
