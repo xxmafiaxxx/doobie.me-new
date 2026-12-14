@@ -1,0 +1,347 @@
+/* /doob/buy — direct card sale storefront. Dark purple/lime brand palette. */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  color: #ece9f6;
+  background:
+    radial-gradient(1200px 500px at 80% -5%, rgba(124, 58, 237, 0.22), transparent 60%),
+    radial-gradient(900px 420px at 10% 10%, rgba(163, 230, 53, 0.08), transparent 55%),
+    #0b0714;
+}
+
+.breadcrumb {
+  padding: 22px 0 0;
+  font-size: 14px;
+  color: #9b93b8;
+}
+.breadcrumb a {
+  color: #c9bff0;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: #a3e635;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #a3e635;
+  font-weight: 700;
+}
+
+.hero {
+  padding: 44px 0 30px;
+}
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(34px, 6vw, 56px);
+  line-height: 1.05;
+  color: #ffffff;
+}
+.lead {
+  max-width: 640px;
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #cbc4e4;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c9bff0;
+  font-size: 14px;
+  text-decoration: none;
+}
+.back:hover {
+  color: #a3e635;
+}
+
+.mintStrip {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  border-radius: 14px;
+  background: rgba(163, 230, 53, 0.06);
+}
+.mintStrip a {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
+  color: #d9f99d;
+  text-decoration: none;
+  word-break: break-all;
+}
+.mintStrip a:hover {
+  color: #ffffff;
+}
+.mintStrip p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #9b93b8;
+}
+
+.notice {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.08);
+  color: #fde68a;
+  font-size: 14.5px;
+}
+
+.form {
+  margin: 26px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  border-radius: 18px;
+  background: rgba(20, 12, 38, 0.75);
+}
+.form h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.bundles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0 0 26px;
+}
+.bundle {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 10px;
+  align-content: start;
+  padding: 16px;
+  border: 1.5px solid rgba(124, 58, 237, 0.4);
+  border-radius: 14px;
+  background: rgba(11, 7, 20, 0.6);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.bundle:hover {
+  border-color: rgba(163, 230, 53, 0.6);
+}
+.bundle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bundleActive {
+  border-color: #a3e635;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(163, 230, 53, 0.12);
+}
+.bundleName {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 15px;
+}
+.bundleUsd {
+  justify-self: end;
+  font-weight: 800;
+  color: #a3e635;
+  font-size: 18px;
+}
+.bundleTokens {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  color: #c9bff0;
+  font-weight: 600;
+}
+.bundleBlurb {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  color: #9b93b8;
+}
+
+.field span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #cbc4e4;
+  margin-bottom: 6px;
+}
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(124, 58, 237, 0.45);
+  background: rgba(11, 7, 20, 0.8);
+  color: #ffffff;
+  font-size: 15px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.input:focus {
+  outline: none;
+  border-color: #a3e635;
+}
+.inputBad {
+  border-color: #f87171;
+}
+.hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #9b93b8;
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fecaca;
+  font-size: 14px;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #a3e635);
+  color: #0b0714;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.assure {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: #9b93b8;
+}
+
+.closed {
+  margin: 26px 0 0;
+  padding: 34px 28px;
+  border: 1px dashed rgba(124, 58, 237, 0.5);
+  border-radius: 18px;
+  text-align: center;
+  color: #cbc4e4;
+}
+.closed h2 {
+  margin: 10px 0 8px;
+  color: #ffffff;
+}
+.closed a {
+  color: #a3e635;
+}
+
+.how {
+  margin: 46px 0 0;
+}
+.sectionHead h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 4vw, 34px);
+  color: #ffffff;
+}
+.steps {
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: grid;
+  gap: 12px;
+  color: #cbc4e4;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.small {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #9b93b8;
+}
+
+.risk {
+  margin: 46px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 16px;
+  background: rgba(127, 29, 29, 0.12);
+}
+.risk h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #fecaca;
+}
+.risk p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #d6cbd9;
+}
+.risk a {
+  color: #a3e635;
+}
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+.related a {
+  color: #c9bff0;
+  text-decoration: none;
+}
+.related a:hover {
+  color: #a3e635;
+}
+
+/* Thanks page reuses this module. */
+.status {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 90px 20px 80px;
+  text-align: center;
+  color: #ece9f6;
+}
+.status svg {
+  color: #a3e635;
+}
+.status h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(28px, 5vw, 40px);
+  color: #ffffff;
+}
+.status p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cbc4e4;
+}
+.status a {
+  color: #a3e635;
+  word-break: break-all;
+}
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.links a {
+  color: #c9bff0;
+  text-decoration: none;
+}
+.links a:hover {
+  color: #a3e635;
+}

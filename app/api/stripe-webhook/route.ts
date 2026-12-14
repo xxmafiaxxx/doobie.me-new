@@ -5,6 +5,9 @@ import { saveLead, type Lead } from "@/lib/leads";
 import { creditPayment } from "@/lib/backers";
 import { LIDAR_CAMPAIGN, isPaidLidarSession } from "@/lib/lidar-campaign";
 import { recordLidarPayment } from "@/lib/lidar-payments";
+import { DOOB_CAMPAIGN, isPaidDoobSession } from "@/lib/doob-sale";
+import { recordDoobOrder, updateDoobDelivery, type DoobOrder } from "@/lib/doob-orders";
+import { deliverDoobTokens } from "@/lib/doob-delivery";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,6 +51,33 @@ export async function POST(request: Request) {
       } catch {
         console.error("[lidar-webhook] Could not save contribution receipt");
         return NextResponse.json({ error: "Receipt persistence unavailable. Retry delivery." }, { status: 500 });
+      }
+      return NextResponse.json({ received: true });
+    }
+    if (session.metadata?.campaign === DOOB_CAMPAIGN) {
+      // DOOB card sale: record the order, then deliver tokens from the sales wallet.
+      if (!isPaidDoobSession(session)) return NextResponse.json({ received: true });
+      const order: DoobOrder = {
+        sessionId: session.id,
+        bundleId: session.metadata!.bundle_id ?? "unknown",
+        tokens: session.metadata!.tokens ?? "0",
+        amountCents: session.amount_total!,
+        currency: session.currency!,
+        email: session.customer_details?.email ?? session.customer_email ?? null,
+        wallet: session.metadata!.wallet,
+        receivedAt: new Date().toISOString(),
+        delivery: { state: "pending" },
+      };
+      const created = await recordDoobOrder(order);
+      if (!created) return NextResponse.json({ received: true }); // webhook replay; already handled
+      try {
+        const { signature } = await deliverDoobTokens({ wallet: order.wallet, tokens: order.tokens });
+        await updateDoobDelivery(session.id, { state: "sent", signature, at: new Date().toISOString() });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "delivery failed";
+        console.error("[doob-webhook] delivery failed:", message);
+        await updateDoobDelivery(session.id, { state: "failed", message, at: new Date().toISOString() });
+        // The payment receipt is safely persisted; delivery retries are manual.
       }
       return NextResponse.json({ received: true });
     }

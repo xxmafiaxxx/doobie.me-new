@@ -40,7 +40,7 @@ export default function DoobPage() {
           <p className={styles.eyebrow}>From Brooklyn. For the next chapter.</p>
           <h1 id="doob-title">Big ideas.<br />Higher ambition.<br /><span>Doobie Coin.</span></h1>
           <p className={styles.lead}>Meet the coin with Doobie energy. Doobie Coin ($DOOB) is our Solana token, intended to represent a collective 10% equity stake in Doobie. Help shape our Brooklyn vision for electric drone delivery, LiDAR city mapping and a business built from the ground up.</p>
-          <div className={styles.actions}><a href="#funding" className={styles.primary}>Explore the funding proposal <ArrowDown size={18} /></a><a href={explorer} target="_blank" rel="noopener noreferrer" className={styles.secondary}>View mint on Solscan <ArrowUpRight size={18} /></a></div>
+          <div className={styles.actions}><Link href="/doob/buy" className={styles.primary}>Buy $DOOB with a card <ArrowUpRight size={18} /></Link><a href="#funding" className={styles.secondary}>Explore the funding proposal <ArrowDown size={18} /></a><a href={explorer} target="_blank" rel="noopener noreferrer" className={styles.secondary}>View mint on Solscan <ArrowUpRight size={18} /></a></div>
           <p className={styles.status}>Proposed tokenized equity · 10% collective allocation · No guaranteed returns</p>
         </div>
         <div className={styles.heroArt}><Image src="/images/doob/doob-coin.jpg" alt="Doobie Coin mascot with purple sunglasses and lime $DOOB lettering" width={1408} height={1408} sizes="(max-width: 800px) 100vw, 50vw" preload /><span className={styles.artLabel}>THE DOOBIE COMMUNITY / $DOOB</span></div>
