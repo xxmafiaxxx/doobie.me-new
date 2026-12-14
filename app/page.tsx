@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Plane,
@@ -209,6 +210,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Doobie Coin introduction */}
+      <section className="bg-[#100b19] py-16 text-white" aria-labelledby="doob-home-title">
+        <div className="container grid items-center gap-10 md:grid-cols-2">
+          <Image src="/images/doob/drone-mascot.jpg" alt="Purple Doobie drone mascot and lime Doobie Drone Deliveries lettering" width={1408} height={1408} sizes="(max-width: 768px) 90vw, 45vw" className="mx-auto h-auto w-full max-w-md rounded-xl" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#bd8bff]">Meet Doobie Coin</p>
+            <h2 id="doob-home-title" className="mt-5 text-4xl font-bold text-white sm:text-5xl">The next chapter has<br />Doobie energy. <span className="text-[#b8f23c]">$DOOB.</span></h2>
+            <p className="mt-6 max-w-lg leading-relaxed text-purple-100">Explore our community coin, the business we want to build, and a proposed 10% tokenized equity allocation with a quarterly dividend policy and transparent reporting.</p>
+            <Link href="/doob" className="mt-7 inline-flex items-center gap-3 rounded-md bg-[#b8f23c] px-6 py-3 font-semibold text-[#100b19] hover:bg-lime-200">Explore $DOOB <ArrowRight size={18} aria-hidden="true" /></Link>
+            <p className="mt-4 text-xs leading-relaxed text-purple-200">Proposed equity structure: full $DOOB supply represents 10% of the company, pending binding legal documents. No guaranteed dividends or returns.</p>
+          </div>
+        </div>
+      </section>
       {/* Stats band */}
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="container grid grid-cols-2 gap-6 py-12 lg:grid-cols-4">

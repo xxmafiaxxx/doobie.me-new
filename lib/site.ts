@@ -46,7 +46,7 @@ export const mainNav: NavItem[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "LiDAR Mapping", href: "/lidar" },
-  { label: "FAQ", href: "/faq" },
+  { label: "$DOOB", href: "/doob" },
   { label: "Dashboard", href: "/dashboard" },
 ];
 
@@ -72,6 +72,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "About Us", href: "/about" },
       { label: "Back Us", href: "/back-us" },
+      { label: "Doobie Coin · $DOOB", href: "/doob" },
       { label: "LiDAR Mapping", href: "/lidar" },
       { label: "City LiDAR Map", href: "/lidar/map" },
       { label: "Blog", href: "/blog" },
