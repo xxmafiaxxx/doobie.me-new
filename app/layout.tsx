@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 import SiteChrome from "@/components/layout/SiteChrome";
 import JsonLd from "@/components/seo/JsonLd";
 import { site, absUrl } from "@/lib/site";
@@ -116,6 +117,7 @@ export default function RootLayout({
       <body className="min-h-dvh bg-white">
         <SiteChrome>{children}</SiteChrome>
       </body>
+      <Analytics/>
     </html>
   );
 }

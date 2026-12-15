@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next"
 import Image from "next/image";
 import {
   ArrowRight,
